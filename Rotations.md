@@ -10,6 +10,6 @@ LookToward Relative to Arbitrarily Defined Forward/Up Axes
     var diff =  Quaternion.Inverse (Quaternion.LookRotation (transform.forward, transform.up)) *
                 Quaternion.LookRotation (transform.TransformDirection (forwardVect.normalized),
                 transform.TransformDirection (upVector.normalized));
-    transform.rotation = Quaternion.Slerp(transform.rotation, targetRot * Quaternion.Inverse(diff), slerpDelta);
+    transform.rotation = targetRot * Quaternion.Inverse(diff);
 
 This one is complex, but useful when working with models that have their axes defined in a way that does not work well with Unity's forward/up vect expectations.
