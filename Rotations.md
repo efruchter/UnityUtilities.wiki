@@ -12,4 +12,4 @@ LookToward Relative to Arbitrarily Defined Forward/Up Axes
                 transform.TransformDirection (upVector.normalized));
     transform.rotation = targetRot * Quaternion.Inverse(diff);
 
-This one is complex, but useful when working with models that have their axes defined in a way that does not work well with Unity's forward/up vect expectations.
+This one is complex, but useful when working with models that have their axes defined in a way that does not work well with Unity's forward/up vect expectations. In the long run, it might be better to just change the 3D model!
