@@ -4,4 +4,4 @@
 
 I've built a joystick that can be used in UI Canvas just like any old component. Even has spots for function callbacks _in the inspector_!
 
-The deadzone and extents of the stick are set in editor by the pixel size of the components that make up the joystick. You can hide the images for the components, or use your own.
+The deadzone and extents of the stick are set in-editor by the pixel size of the components that make up the joystick. You can hide the images for the components, or use your own.
