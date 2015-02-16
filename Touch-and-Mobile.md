@@ -1,6 +1,6 @@
 # UI Touch-Enabled Joystick + Button
 
-[My UI Joystick Package](https://github.com/efruchter/UnityUtilities/blob/master/CanvasTouchJoystick.unitypackage)
+[My UI Joystick Package](https://github.com/efruchter/UnityUtilities/blob/master/CanvasTouchJoystick.unitypackage?raw=true)
 
 I've built a joystick that can be used in UI Canvas just like any old component. Even has spots for function callbacks _in the inspector_!
 
