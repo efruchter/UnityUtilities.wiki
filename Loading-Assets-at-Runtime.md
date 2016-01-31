@@ -7,4 +7,4 @@
 `prefix = Application.streamingAssetsPath + "/Data/";`
 
 ## Remote Assets
-`prefix = "http://192.168.5.150/MSI/trunk/Assets/Resources/Data/";`
+`prefix = "http://IP.ADDRESS/project/trunk/Assets/Resources/Data/";`
