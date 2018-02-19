@@ -14,7 +14,7 @@ The level geometry, which includes lighting, occlusion data, triggers, Pawn plac
 ### Pawns
 Entities that can perform actions. E.g. enemies, player avatars, doors, props.
 
-Their scripts include functions to add instructions, I.e. MoveToLocation(), Jump(), TakeDamage(), etc. It is helpful to program these to interfaces, so they can be controlled in high-level ways:
+Their scripts include functions to add instructions, I.e. MoveToLocation(), Jump(), TakeDamage(), etc. Pawns on their own do not contain behavior-oriented logic (see Controllers). It is helpful to program these to interfaces, so they can be controlled in high-level ways:
 
 ```c#
 interface IEnemy
@@ -31,6 +31,9 @@ Scripts that issue commands to Pawns. Examples make the use clear:
 3. **ReplayController**: Plays back user input on a given Pawn.
 
 This architecture decouples the game logic and the entities within the world, making it easier to change their functionality.
+
+### Entity
+A grouping of a Pawn and a Controller. Typically in a prefab for easy loading. An Entity should be capable of being dropped into a world and function without error.
 
 ### Game Mode
 A script that defines the overall game flow. This script has some particular responsibilities:
