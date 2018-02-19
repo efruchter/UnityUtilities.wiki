@@ -1,4 +1,4 @@
-_Topic: Tools and approaches for a [possibly] organized and stable project._
+_Topic: My thoughts on what a reasonable project architecture looks like. This is oriented towards a typical game, and might not work as well for a simple app or in a rapid prototyping environment. If the code is meant to last and be stable, then I endorse the following suggestions._
 
 # Core Architecture
 
