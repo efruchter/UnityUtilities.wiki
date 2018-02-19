@@ -46,11 +46,42 @@ Scene object that loads assets that the game needs to run in. In theory, differe
 
 ## Zenject: Dependency Injection (DI)
 
+[Github](https://github.com/modesttree/Zenject) [Asset Store](https://assetstore.unity.com/packages/tools/zenject-dependency-injection-ioc-17758)
+
 Zenject is a framework through which you can implement the strategies discussed above. The tool provides a mechanism for (E.g.):
 * Game Modes to summon the assets they need to operate.
 * Controllers to find assets within the scene that they require to function. For example, a CameraController can find the PlayerPawn and Camera it is meant to track and puppet.
 * Managing Contexts so that your game can function in a variety of ways without having to change controllers or game modes. This facilitates Unit Testing. E.g., running your level in a mock context that features no player, to make sure the enemies still function as intended.
 * Advanced memory and object lifetime management via Memory Pools, Factories, Singletons, and more.
 
-[Github](https://github.com/modesttree/Zenject) [Asset Store](https://assetstore.unity.com/packages/tools/zenject-dependency-injection-ioc-17758)
+In Zenject, you author Installers which define dependencies in your game. Contexts then load these dependencies in intelligent ways. If another script needs a dependency, it simply uses the `[Inject]` tag, and the dependency is linked at runtime.
+
+Zenject inverts dependencies by making resources available for use by all in a controlled way, as opposed to a typical singleton setup which makes the caller responsible for finding the objects they need.
+
+It is worth noting that DI is not a use case in itself, it is a mechanism through which you implement a code architecture that suits your needs.
+
+Example:
+
+```c#
+public class PlayerController : MonoBehaviour
+{
+    // This is automatically made available to your controller via the Zenject Context.
+    [ Inject ]
+    PlayerPawn _playerPawn;
+
+    void Update()
+    {
+        if ( Input.GetButton( "Jump" ) )
+        {
+            this._playerPawn.Jump();
+        }
+    }
+}
+```
+
+## UnityRx: Message Bus
+
+UnityRx allows you to inject signal buses into objects. A signal bus is a channel through which to share event data between objects. This inverts control by allowing objects to talk via signals instead of directly to each other.
+
+[Github](https://github.com/neuecc/UniRx) [Asset Store](https://assetstore.unity.com/packages/tools/unirx-reactive-extensions-for-unity-17276)
 
