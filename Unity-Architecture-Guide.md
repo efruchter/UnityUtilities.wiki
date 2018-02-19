@@ -1,3 +1,5 @@
+[ Work in Progress ]
+
 _Topic: My thoughts on what a reasonable project architecture looks like. This is oriented towards a typical game, and might not work as well for a simple app or in a rapid prototyping environment. If the code is meant to last and be stable, then I endorse the following suggestions._
 
 # Core Architecture
@@ -6,7 +8,7 @@ _A typical project has a non-linear productivity curve. At first you work very f
 
 ## Data Types
 
-_Where data lives. Emphasis is placed on mitigating the lost productivity of merge conflicts. Code and assets are split into many locations where they can be worked on separately without disrupting others._
+_Emphasis is placed on mitigating the lost productivity of merge conflicts. Code and assets are split into many locations where they can be worked on separately without disrupting others._
 
 ### Scene/Map
 The level geometry, which includes lighting, occlusion data, triggers, Pawn placement, etc.
@@ -88,3 +90,17 @@ UnityRx allows you to inject signal buses into objects. A signal bus is a channe
 
 [Github](https://github.com/neuecc/UniRx) [Asset Store](https://assetstore.unity.com/packages/tools/unirx-reactive-extensions-for-unity-17276)
 
+# High Quality Code
+_Code needs to be robust and optimal if your projects is to be stable._
+
+The following traits are desirable in a high-quality codebase:
+1. Dependencies are always checked for null or invalid states. No exception.
+2. Mathematical errors are accounted for. Division by zero is the most common issues.
+3. Runtime memory allocation is kept to the bare minimum. Cache data whenever possible.
+4. Each frame is doing the bare minimum amount of work required. Use the most efficient algorithm for the task. You will be thankful later on when you have spare frame time for additional features.
+
+Less important but still impactful:
+1. Code is enclosed in appropriate namespaces.
+2. Code style is consistent across all source files.
+3. All code is reviewed by one or more engineers. High quality code is a group effort.
+4. Create a build every night and smoke test it every morning. A build server is helpful here.
