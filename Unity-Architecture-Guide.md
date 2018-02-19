@@ -1,4 +1,4 @@
-_Topic: Tools and approaches for an organized and stable project._
+_Topic: Tools and approaches for a [possibly] organized and stable project._
 
 # Core Architecture
 
@@ -15,6 +15,7 @@ The level geometry, which includes lighting, occlusion data, triggers, Pawn plac
 Entities that can perform actions. E.g. enemies, player avatars, doors, props.
 
 Their scripts include functions to add instructions, I.e. MoveToLocation(), Jump(), TakeDamage(), etc. It is helpful to program these to interfaces, so they can be controlled in high-level ways:
+
 ```c#
 interface IEnemy
 {
@@ -49,6 +50,7 @@ Zenject is a framework through which you can implement the strategies discussed 
 * Game Modes to summon the assets they need to operate.
 * Controllers to find assets within the scene that they require to function. For example, a CameraController can find the PlayerPawn and Camera it is meant to track and puppet.
 * Managing Contexts so that your game can function in a variety of ways without having to change controllers or game modes. This facilitates Unit Testing. E.g., running your level in a mock context that features no player, to make sure the enemies still function as intended.
+* Advanced memory and object lifetime management via Memory Pools, Factories, Singletons, and more.
 
 [Github](https://github.com/modesttree/Zenject) [Asset Store](https://assetstore.unity.com/packages/tools/zenject-dependency-injection-ioc-17758)
 
