@@ -151,12 +151,12 @@ UnityRx allows you to inject signal buses into objects. A signal bus is a channe
 [Github](https://github.com/neuecc/UniRx) [Asset Store](https://assetstore.unity.com/packages/tools/unirx-reactive-extensions-for-unity-17276)
 
 # High Quality Code
-_Code needs to be robust and optimal if your projects is to be stable._
+_Code needs to be robust and optimal if your project is to be stable._
 
 The following traits are desirable in a high-quality codebase:
-1. Dependencies are always checked for null or invalid states. No exception.
-2. Mathematical errors are accounted for. Division by zero is the most common issues.
-3. Runtime memory allocation is kept to the bare minimum. Cache data whenever possible.
+1. Function side-effects are as low as possible.
+2. Errors in the input and calculations are accounted for. References are null checked, division-by-zero is accounted for, etc.
+3. Runtime memory allocation is kept to the bare minimum. Cache data whenever possible. C#'s standard library is an allocation monster, so always check the documentation to ensure you understand the side effects of using standard functions.
 4. Each frame is doing the bare minimum amount of work required. Use the most efficient algorithm for the task. You will be thankful later on when you have spare frame time for additional features.
 
 Less important but still impactful:
