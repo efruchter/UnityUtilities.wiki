@@ -1,6 +1,6 @@
 [ Work in Progress ]
 
-_Topic: My thoughts on what a reasonable project architecture looks like. This is oriented towards a typical game, and might not work as well for a simple app or in a rapid prototyping environment. If the code is meant to last and be stable, then I endorse the following suggestions._
+_Topic: My thoughts on what a reasonable project architecture looks like. This is oriented towards a typical game, and might not work as well for a apps or rapid prototyping environment. If the code is meant to last and be stable, then I endorse the following suggestions._
 
 # Core Architecture
 
@@ -8,7 +8,7 @@ _A typical project has a non-linear productivity curve. At first you work very f
 
 ## Data Types
 
-_Emphasis is placed on mitigating the lost productivity of merge conflicts. Code and assets are split into many locations where they can be worked on separately without disrupting others._
+_Emphasis is placed on separation-of-concerns and mitigating the lost productivity of merge conflicts. Code and assets are split into many locations where they can be worked on separately without disrupting others. This might seem low-velocity at first, but the benefits are medium/long-term._
 
 ### Scene/Map
 The level geometry, which includes lighting, occlusion data, triggers, Pawn placement, etc.
