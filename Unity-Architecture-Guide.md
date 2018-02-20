@@ -1,10 +1,12 @@
 [ Work in Progress ]
 
-_Topic: My thoughts on what a reasonable project architecture looks like, based on my own successes and failures in the industry. This is oriented towards a typical game with a potentially long-lived codebase._
+_Topic: My thoughts on what a reasonable project architecture might look like, based on my own successes and failures in the industry. This is oriented towards a typical game with a potentially long-lived codebase._
 
 # Core Architecture
 
 _A typical project has a non-linear productivity curve. At first you work very fast. Then productivity slows as the rigidity of your system begins to actively resist change. Planning and strategy can combat this if employed early. I strive here for maximum composability, at the cost of increased complication in initial code._
+
+_Unity is built for a compositional code setup. There are some strong perks for playing along with it, i.e. hot-reloading of code, easier serialization, and increased flexibility of individual scripts. OOP is an interesting fascination from the business world, but its usefulness in game development seems limited. Interface inheritance is a useful trait we can borrow from OOP, itself becoming a high-speed mechanism for checking whether a script supports certain kinds of messages. More nuanced features of C# should be avoided, especially when they result in code that is CPU and memory inefficient. If you are ever curious about the efficiency of the code that Unity is compiling, try inspecting the assemblies with [IL Spy](https://github.com/icsharpcode/ILSpy), and see how many IL instructions are being generated from your source code._
 
 ## Data Types
 
