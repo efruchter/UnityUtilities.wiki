@@ -1,6 +1,6 @@
 [ Work in Progress ]
 
-_Topic: My thoughts on what a reasonable project architecture looks like. This is oriented towards a typical game with a potentially long-lived codebase._
+_Topic: My thoughts on what a reasonable project architecture looks like, based on my own successes and failures in the industry. This is oriented towards a typical game with a potentially long-lived codebase._
 
 # Core Architecture
 
