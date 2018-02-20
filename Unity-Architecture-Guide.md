@@ -34,7 +34,7 @@ public interface ICombatant
     void SetGoalPosition( Vector3 worldPosition ); 
 }
 
-public class BasicEnemyPawn : ICombatant, IDamageable
+public class BasicEnemyPawn : MonoBehaviour, ICombatant, IDamageable
 {
     public Health = 10;
     
