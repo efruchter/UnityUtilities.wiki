@@ -1,6 +1,6 @@
 [ Work in Progress ]
 
-_Topic: My thoughts on what a reasonable project architecture looks like. This is oriented towards a typical game, and might not work as well for a apps or rapid prototyping environment. If the code is meant to last and be stable, then I endorse the following suggestions._
+_Topic: My thoughts on what a reasonable project architecture looks like. This is oriented towards a typical game with a potentially long-lived codebase._
 
 # Core Architecture
 
@@ -11,18 +11,49 @@ _A typical project has a non-linear productivity curve. At first you work very f
 _Emphasis is placed on separation-of-concerns and mitigating the lost productivity of merge conflicts. Code and assets are split into many locations where they can be worked on separately without disrupting others. This might seem low-velocity at first, but the benefits are medium/long-term._
 
 ### Scene/Map
-The level geometry, which includes lighting, occlusion data, triggers, Pawn placement, etc.
+The level geometry, which includes lighting, occlusion data, triggers, Entities, etc.
 
 ### Pawns
-Entities that can perform actions. E.g. enemies, player avatars, doors, props.
+Objects that can perform actions. E.g. enemies, player avatars, doors, props.
 
-Their scripts include functions to add instructions, I.e. MoveToLocation(), Jump(), TakeDamage(), etc. Pawns on their own do not contain behavior-oriented logic (see Controllers). It is helpful to program these to interfaces, so they can be controlled in high-level ways:
+Their scripts include functions to add instructions, I.e. MoveToLocation(), Jump(), TakeDamage(), etc. Pawns on their own do not contain controlling logic (see Controllers). Think of them as brainless bodies that can be possessed but would otherwise do nothing. It is helpful to program these to interfaces, so they can be controlled in high-level ways:
 
 ```c#
-interface IEnemy
+public interface IDamageable
 {
+    event Action OnDeath { get; set; }
+    bool IsDead();
     void TakeDamage( int damage );
+}
+
+public interface ICombatant
+{
+    void Attack( IDamageable target );
     void SetGoalPosition( Vector3 worldPosition ); 
+}
+
+public class BasicEnemyPawn : ICombatant, IDamageable
+{
+    public Health = 10;
+    
+    public void TakeDamage( int damage )
+    {
+        this.Health -= damage;
+
+        if ( this.IsDead()  && ( this.OnDeath != null ) )
+        {
+            this.OnDeath();
+        }
+    }
+
+    public event Action OnDeath { get; set; }
+
+    public bool IsDead()
+    {
+        return this.Health <= 0;
+    }
+
+    //...
 }
 ```
 
@@ -33,6 +64,33 @@ Scripts that issue commands to Pawns. Examples make the use clear:
 3. **ReplayController**: Plays back user input on a given Pawn.
 
 This architecture decouples the game logic and the entities within the world, making it easier to change their functionality.
+
+```c#
+public class BasicEnemyController : MonoBehaviour
+{
+    [ SerializeField ]
+    private BasicEnemyPawn _pawn;
+
+    [ Inject ]
+    private PlayerPawn _playerPawn;
+    
+    private void OnEnable()
+    {
+        this._pawn.OnDeath += OnDeathHandler;
+        this._pawn.SetGoalPosition( _playerPawn.transform.position );
+    }
+
+    private void OnDisable()
+    {
+        this._pawn.OnDeath -= OnDeathHandler;
+    }
+
+    private void OnDeathHandler()
+    {
+        Debug.Log( "AH I DIE" );
+    }
+}
+```
 
 ### Entity
 A grouping of a Pawn and a Controller. Typically in a prefab for easy loading. An Entity should be capable of being dropped into a world and function without error.
