@@ -128,13 +128,13 @@ It is worth noting that DI is not a use case in itself, it is a mechanism throug
 Example:
 
 ```c#
-public class PlayerController : MonoBehaviour
+public class PlayerController : ITickable
 {
     // This is automatically made available to your controller via the Zenject Context.
     [ Inject ]
     PlayerPawn _playerPawn;
 
-    void Update()
+    public void Tick()
     {
         if ( Input.GetButton( "Jump" ) )
         {
